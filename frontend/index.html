@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HouseSearch · 附近租房聚合</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>🏠 HouseSearch</h1>
+      <p class="sub">选个位置，看看附近能租什么</p>
+
+      <div class="box">
+        <label>城市</label>
+        <input id="city" placeholder="如 上海" />
+        <label>位置 / 地点</label>
+        <div class="row">
+          <input id="place" placeholder="如 人民广场、公司地址" />
+          <button id="locate">定位</button>
+        </div>
+        <small class="tip">也可以直接在右侧地图上点击选点</small>
+      </div>
+
+      <div class="box">
+        <label>搜索半径：<span id="radius-val">3.0</span> km</label>
+        <input id="radius" type="range" min="500" max="10000" step="500" value="3000" />
+
+        <label>价格范围（元/月）</label>
+        <div class="row">
+          <input id="price-min" type="number" placeholder="最低" />
+          <input id="price-max" type="number" placeholder="最高" />
+        </div>
+
+        <label>户型（室）</label>
+        <select id="rooms">
+          <option value="">不限</option>
+          <option value="1">1室</option>
+          <option value="2">2室</option>
+          <option value="3">3室</option>
+          <option value="4">4室及以上</option>
+        </select>
+
+        <label>楼层范围</label>
+        <div class="row">
+          <input id="floor-min" type="number" placeholder="最低层" />
+          <input id="floor-max" type="number" placeholder="最高层" />
+        </div>
+
+        <label>数据源</label>
+        <div id="sources"></div>
+
+        <button id="search" class="primary">搜索附近房源</button>
+        <button id="crawl" class="ghost">抓取最新房源</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="box list-box">
+        <div class="list-head">房源列表 <span id="count">0</span></div>
+        <div id="list"></div>
+      </div>
+    </aside>
+
+    <main id="map"></main>
+
+    <div id="detail" class="detail hidden">
+      <button id="detail-close">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

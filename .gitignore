@@ -1,0 +1,28 @@
+# 密钥/配置（绝不上传，含高德 Key）
+.env
+
+# 虚拟环境
+.venv/
+venv/
+
+# 数据库与抓取产物
+*.db
+*.sqlite3
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.log
+*.tmp
+
+# 个人笔记
+租房需求.txt
